@@ -1,87 +1,239 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Mechanical design, custom 3D printing and practical prototyping from Curious Layer in Chennai, India." />
-    <meta name="theme-color" content="#fffdf7" />
-    <title>Curious Layer — Make your idea real</title>
-    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261025-2" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/files/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css?v=fdm1">
+    <title>Curious Layer — Custom FDM 3D printing in Chennai</title>
+    <meta name="description" content="Get a custom FDM 3D printing estimate in Chennai. Upload an STL or STEP, preview your model and compare prices across seven materials.">
+    <meta property="og:title" content="Curious Layer — Your design, 3D printed.">
+    <meta property="og:description" content="Preview your model and get an instant FDM cost estimate in rupees. Made in Chennai.">
+    <meta property="og:image" content="assets/bearing.webp">
+    <meta property="og:image:alt" content="Orange FDM bearing mount">
+    <meta property="og:type" content="website">
   </head>
   <body>
     <a class="sr-only" href="#main">Skip to content</a>
-    <div class="site-shell">
-      <div class="utility-bar"><span>Mechanical engineering · 3D printing · Chennai, India</span><span class="utility-status"><i></i> Ideas welcome</span></div>
-      <header class="site-header">
-        <a class="brand" href="#top" aria-label="Curious Layer home"><img class="brand-image" data-brand-logo src="assets/brand/curious-layer-logo.png" alt="" /><span class="brand-name">CURIOUS <em>LAYER</em></span></a>
-        <nav class="main-nav" aria-label="Primary navigation">
-          <a href="#shop">Explore</a><a href="#services">Services</a><a href="#lab">The Curious Lab</a><a href="products.html">Product suggestions</a><a href="estimator.html">Cost estimator</a><a href="about.html">About</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html" aria-label="Curious Layer home"><img src="favicon.svg" width="39" height="43" alt="">Curious Layer</a>
+        <nav class="main-nav" id="site-nav" aria-label="Primary navigation">
+          <a href="#home" aria-current="page">3D Printing</a>
+          <a href="#materials">Materials</a>
+          <a href="#services">How it works</a>
+          <a href="#lab">Maker Lab</a>
+          <a href="about.html">About</a>
         </nav>
-        <div class="header-actions"><button class="button button-small quote-trigger">Start a project <span>↗</span></button><button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button></div>
-      </header>
-
-      <main id="main">
-        <section class="hero" id="top">
+        <div class="header-actions">
+          <a data-youtube aria-label="YouTube" href="https://www.youtube.com/@CuriousLayer06" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M12 4.3C2 4.3 1 4.7 1 12s1 7.7 11 7.7S23 19.3 23 12 22 4.3 12 4.3ZM10 8.6v6.8l6-3.4Z"/></svg></a>
+          <a data-instagram aria-label="Instagram" href="https://www.instagram.com/curiouslayer_official/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.8" r="1.2" stroke="none" fill="currentColor"/></svg></a>
+          <a class="button dark" href="#quote">Get a quote <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <button class="menu-toggle" aria-controls="site-nav" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <noscript>Enable JavaScript for the estimator or email Curiouslayer.official@gmail.com for a quote.</noscript>
+      <section id="home" class="hero grid-bg">
+        <div class="wrap hero-inner">
           <div class="hero-copy">
-            <p class="eyebrow"><span></span> Curious Layer · Mechanical engineering × making</p>
-            <h1>Have an idea?<br /><i>Let’s make it real.</i></h1>
-            <p class="hero-description">From a first sketch to a working prototype, get practical design and 3D printing help from a mechanical engineer in Chennai.</p>
-            <div class="hero-actions"><button class="button button-primary quote-trigger">Tell us about your project <span>↗</span></button><a class="button button-outline" href="#shop">Explore Curious Layer <span>↓</span></a></div>
-            <div class="hero-proof"><span class="proof-line"></span><p>ENGINEERING THAT WORKS.<br />MADE FOR CURIOUS MINDS.</p></div>
+            <p class="eyebrow"><span></span> FDM 3D printing <b>/</b> Chennai, India</p>
+            <h1>Your design,<br>3D printed<span>.</span></h1>
+            <p class="lead">Upload your model, choose a material and get an instant estimate for your custom FDM print.</p>
+            <div class="actions">
+              <button class="button primary" data-pick><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg> Upload 3D file</button>
+              <button class="button outline" data-sample><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg> Try a sample</button>
+            </div>
+            <p class="formats">STL, STEP or STP <span>•</span> Up to 25 MB</p>
           </div>
-          <aside class="hero-summary" aria-label="Curious Layer services">
-            <p class="eyebrow"><span></span> From idea to object</p>
-            <h2>What can we help you make?</h2>
-            <p>Clear, practical support for the next step in your build.</p>
-            <div class="summary-list"><div>CAD & product design</div><div>Custom 3D printing</div><div>Prototyping & iteration</div></div>
-            <a class="summary-link" href="#services">See how we can help <b>↗</b></a>
-          </aside>
-        </section>
-
-        <section class="intro-band" id="services">
-          <p class="eyebrow"><span></span> Practical engineering support</p>
-          <h2 class="section-title">Good ideas deserve a real-world test.</h2>
-          <div class="service-grid">
-            <a class="service-card" href="#quote"><span class="service-icon" aria-hidden="true"></span><h2>3D printing</h2><p>Get functional parts and prototypes made with an enclosed FDM printer. We’ll review the file, material and intended use before quoting.</p><span class="text-link">Request a print quote <b>↗</b></span></a>
-            <a class="service-card" href="#quote"><span class="service-icon" aria-hidden="true"></span><h2>CAD design</h2><p>Turn sketches, references and early ideas into thoughtful, manufacturable 3D models.</p><span class="text-link">Discuss a design <b>↗</b></span></a>
-            <a class="service-card" href="#quote"><span class="service-icon" aria-hidden="true"></span><h2>Prototyping</h2><p>Build a first version, test what matters and refine the design around what you learn.</p><span class="text-link">Start a prototype <b>↗</b></span></a>
+          <div class="showcase">
+            <div class="product-shot">
+              <img src="assets/bearing.webp" id="bearing" alt="Illustration of an orange FDM printed bearing mount" fetchpriority="high" width="1536" height="1024">
+              <span class="cross top-cross"></span><span class="cross bottom-cross"></span>
+              <div class="leader"><span>0.20 mm layer</span>
+                <svg viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M0 50 34 0H100" fill="none" stroke="#636976" vector-effect="non-scaling-stroke"/>
+                </svg>
+              </div>
+              <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+                <defs>
+                  <filter id="white-part" color-interpolation-filters="sRGB">
+                    <feColorMatrix values=".70 .30 0 0 0  .70 .30 0 0 0  .70 .30 0 0 0  0 0 0 1 0"/>
+                  </filter>
+                  <filter id="black-part" color-interpolation-filters="sRGB">
+                    <feColorMatrix values=".08 .08 .84 0 0  .08 .09 .83 0 0  .08 .10 .82 0 0  0 0 0 1 0"/>
+                  </filter>
+                </defs>
+              </svg>
+            </div>
+            <div class="palette" role="group" aria-label="Preview filament colour">
+              <div class="swatches" id="preview-colours"></div>
+              <span id="preview-name" aria-live="polite">PLA · Orange</span>
+            </div>
           </div>
-        </section>
-
-        <section class="machine-capability" id="printing-capability">
-          <div class="capability-copy"><p class="eyebrow"><span></span> Our 3D printer</p><h2>Made to explore<br /><i>more materials.</i></h2><p>Curious Layer prints on an enclosed ELEGOO Centauri Carbon. Each request is reviewed for printability, material suitability, dimensions and finish before a quote is sent.</p><button class="button button-outline quote-trigger">Ask about a print <span>↗</span></button></div>
-          <div class="spec-panel" aria-label="Printer specifications"><div class="spec-panel-title"><span>FDM printing</span><b>ELEGOO Centauri Carbon</b></div><dl><div><dt>Build volume</dt><dd>256 × 256 × 256 mm</dd></div><div><dt>Standard nozzle</dt><dd>0.4 mm hardened steel</dd></div><div><dt>Layer height</dt><dd>0.10–0.40 mm</dd></div><div><dt>Max nozzle / bed</dt><dd>320 °C / 110 °C</dd></div><div class="wide"><dt>Supported material families</dt><dd>PLA · PETG · ABS · ASA · TPU · PET · PC · PA · fibre-reinforced filaments</dd></div></dl><p>Material, colour and final suitability are confirmed for each job.</p></div>
-        </section>
-
-        <section class="products" id="shop">
-          <div class="section-heading"><div><p class="eyebrow"><span></span> Explore Curious Layer</p><h2>Ideas to inspire<br /><i>your next build.</i></h2></div><span class="section-link">Designs, tools and maker ideas</span></div>
-          <div class="product-grid">
-            <article class="product-card"><div class="product-meta"><span class="badge">Original designs</span></div><h3>Curious Layer on MakerWorld</h3><p>Explore the models shared by Curious Layer, discover how they’re made and find a starting point for your own workshop projects.</p><a data-makerworld href="https://makerworld.com/en/@curiouslayer" target="_blank" rel="noopener noreferrer" class="text-link">Browse our MakerWorld profile <b>↗</b></a></article>
-            <article class="product-card"><div class="product-meta"><span class="badge suggested">Curated suggestions</span></div><h3>Useful gear for makers</h3><p>Browse tools, workshop accessories and 3D printing essentials selected for curious builders.</p><a href="products.html" class="text-link">Explore product suggestions <b>↗</b></a></article>
+        </div>
+      </section>
+      <input hidden id="file" type="file" accept=".stl,.step,.stp" aria-label="Choose a 3D file">
+      <div id="drop-hint" hidden>Drop one STL or STEP file here</div>
+      <section id="quote" class="quote" hidden>
+        <div class="wrap">
+          <div class="section-head"><h1>FDM print quote</h1><a class="plain" href="#home"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Back to home</a></div>
+          <div class="workspace">
+            <div class="panel model">
+              <div class="panel-title"><h2>1. Your model</h2><button class="plain" data-pick id="replace" hidden>Replace file</button></div>
+              <div id="empty" class="dropzone">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg><h3>Drop your 3D file here</h3>
+                <p>One STL, STEP or STP · Up to 25 MB</p>
+                <button class="button primary" data-pick>Choose file</button>
+                <button class="plain" data-sample><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg> Try a sample</button>
+              </div>
+              <p id="file-status" role="status" hidden></p>
+              <div id="preview" hidden>
+                <div class="viewport">
+                  <canvas id="view" tabindex="0" aria-label="Model preview. Drag or use arrow keys to rotate."></canvas>
+                  <div class="view-controls">
+                    <button aria-label="Zoom out" id="zoom-out">−</button>
+                    <button aria-label="Zoom in" id="zoom-in">+</button>
+                    <button aria-label="Reset view" id="reset"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/></svg></button>
+                  </div>
+                  <small>Drag to rotate</small>
+                </div>
+                <div class="file-row"><strong id="filename"></strong><button class="plain" id="remove" aria-label="Remove file"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+                <p id="metrics"></p>
+                <label id="units-row">STL units <select id="units"><option value="1">Millimetres</option><option value="25.4">Inches</option><option value="10">Centimetres</option></select></label>
+              </div>
+              <div id="manual" hidden>
+                <p class="note">Enter the outer dimensions in mm for a rough box estimate. Openings and cutouts are ignored.</p>
+                <div class="dimensions"><label>Length<input type="number" min="0.01" max="256" step="any" inputmode="decimal" required></label><label>Width<input type="number" min="0.01" max="256" step="any" inputmode="decimal" required></label><label>Height<input type="number" min="0.01" max="256" step="any" inputmode="decimal" required></label></div>
+              </div>
+              <button id="switch-mode" class="plain">Enter dimensions instead</button>
+              <p class="note"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5zM8 11l3 3 5-5"/></svg> Files stay on your device until you send a request.</p>
+            </div>
+            <div class="panel settings">
+              <h2>2. Print settings</h2>
+              <div class="label-line"><strong>Material</strong><button id="guide" class="plain">Compare</button></div>
+              <div id="filaments" role="group" aria-label="Choose material"></div>
+              <p id="use" class="note"></p>
+              <strong>Colour preference <span id="colour-name"></span></strong>
+              <div class="swatches" id="colours" role="group" aria-label="Colour preference"></div>
+              <label>Layer height
+                <select id="layer"><option value="0.12">0.12 mm · Fine</option><option value="0.2" selected>0.20 mm · Standard</option><option value="0.28">0.28 mm · Draft</option></select>
+              </label>
+              <label class="label-line" for="infill">Infill density <output id="percent">20%</output></label>
+              <input type="range" min="10" max="100" step="5" value="20" id="infill">
+              <div class="label-line"><label for="quantity">Quantity</label>
+                <div class="counter"><button id="less" aria-label="Decrease quantity">−</button><input type="number" min="1" max="100" required value="1" id="quantity"><button id="more" aria-label="Increase quantity">+</button></div>
+              </div>
+            </div>
+            <aside class="panel summary" id="summary">
+              <h2>3. Estimate</h2>
+              <p id="total" aria-live="polite">—</p>
+              <p class="note" id="estimate-note"></p>
+              <dl><div><dt>Estimated weight</dt><dd id="weight">—</dd></div><div><dt>Filament</dt><dd id="cost">—</dd></div><div><dt>Processing</dt><dd id="processing">—</dd></div><div><dt>Setup per job</dt><dd id="setup">—</dd></div></dl>
+              <button class="button primary" id="review" disabled>Review request <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+              <p class="note">We confirm stock, supports, delivery and the final price after checking your part.</p>
+              <details><summary>How pricing works</summary>
+              <p>We estimate a 0.8 mm shell plus your chosen infill. Filament cost depends on density and weight. Processing scales with print volume and layer height. The range allows ±20% on these costs, plus a fixed setup charge. Delivery is extra.</p></details>
+            </aside>
           </div>
-        </section>
+        </div>
+      </section>
+      <button class="mobile-total" hidden id="mobile-total">View estimate <strong id="mobile-price"></strong> ↓</button>
+      <section class="wrap materials" id="materials">
+        <div class="section-head">
+          <h2>FDM materials</h2>
+          <button class="plain" id="compare">Compare materials <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        </div>
+        <div id="catalogue"></div>
+        <p class="note">We confirm colours and stock when we review your request. For PET or fibre-reinforced filaments, <button id="special">ask about availability</button>.</p>
+      </section>
 
-        <section class="project-banner" id="quote">
-          <div class="project-copy"><p class="eyebrow"><span></span> Let’s build something useful</p><h2>Start with an idea.<br /><i>Learn by making.</i></h2><p>Tell us what you’re trying to solve. We’ll review your brief and reply with questions, options and a quote.</p><button class="button button-primary quote-trigger">Start a project <span>↗</span></button></div>
-          <div class="process-track" aria-label="Our process"><div class="process-step"><span>1</span><b>Share the brief</b></div><div class="process-step"><span>2</span><b>Plan the design</b></div><div class="process-step"><span>3</span><b>Make and test</b></div><div class="process-step"><span>4</span><b>Refine together</b></div><small>A CLEAR, COLLABORATIVE PROCESS</small></div>
-        </section>
-
-        <section class="lab-section" id="lab">
-          <div class="section-heading"><div><p class="eyebrow"><span></span> The Curious Lab</p><h2>See the thinking<br /><i>behind the making.</i></h2></div><a href="https://www.youtube.com/@CuriousLayer06" target="_blank" rel="noopener noreferrer" class="text-link section-link">Visit the YouTube channel <b>↗</b></a></div>
-          <div class="lab-grid"><article class="lab-card"><p class="card-category">Engineering & experiments</p><h3>Mechanical ideas, tested in practice.</h3><p>Follow builds, experiments and the decisions behind each design on the Curious Layer channel.</p><a href="https://www.youtube.com/@CuriousLayer06" target="_blank" rel="noopener noreferrer" class="text-link">Watch on YouTube <b>↗</b></a></article><article class="lab-card"><p class="card-category">Design & 3D printing</p><h3>From CAD screen to finished part.</h3><p>See how design choices, print settings and material behaviour affect a real build.</p><a data-makerworld href="https://makerworld.com/en/@curiouslayer" target="_blank" rel="noopener noreferrer" class="text-link">Explore our designs <b>↗</b></a></article><article class="lab-card"><p class="card-category">Behind the scenes</p><h3>Keep up with the workshop.</h3><p>Short updates, work in progress and maker content from Curious Layer.</p><a href="https://www.instagram.com/curiouslayer_official/" target="_blank" rel="noopener noreferrer" class="text-link">Follow on Instagram <b>↗</b></a></article></div>
-        </section>
-
-        <section class="principles" id="about"><p class="eyebrow"><span></span> What guides the work</p><div class="principles-grid"><div><h3>Designed with purpose</h3><p>Good design starts with the problem, the person using it and how it will be made.</p></div><div><h3>Made to be tested</h3><p>Prototypes help answer questions. We share limits and learn from each iteration.</p></div><div><h3>Built on curiosity</h3><p>Every project is a chance to understand how things work and make them better.</p></div></div></section>
-      </main>
-
-      <footer class="site-footer"><div class="footer-top"><a class="brand" href="#top"><img class="brand-image" data-brand-logo src="assets/brand/curious-layer-logo.png" alt="" /><span class="brand-name">CURIOUS <em>LAYER</em></span></a><p>DESIGN · PRINT · TEST · LEARN</p></div><div class="footer-main"><div><p class="footer-label">FOLLOW THE BUILD</p><a data-youtube href="https://www.youtube.com/@CuriousLayer06" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a data-instagram href="https://www.instagram.com/curiouslayer_official/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a data-makerworld href="https://makerworld.com/en/@curiouslayer" target="_blank" rel="noopener noreferrer">MakerWorld ↗</a><a href="https://www.amazon.in/shop/curiouslayer_official" target="_blank" rel="noopener noreferrer">Amazon storefront ↗</a></div><div><p class="footer-label">START A CONVERSATION</p><a href="mailto:Curiouslayer.official@gmail.com" data-email>Curiouslayer.official@gmail.com</a><span class="footer-location">CHENNAI, TAMIL NADU, INDIA</span></div><div><p class="footer-label">INFORMATION</p><a href="products.html">Product suggestions</a><a href="about.html">About Curious Layer</a><a href="legal.html#privacy">Privacy</a><a href="legal.html">Policies & terms</a></div></div><div class="footer-bottom"><span>© 2026 CURIOUS LAYER. ALL RIGHTS RESERVED.</span><span>MADE WITH CURIOSITY IN CHENNAI</span></div></footer>
-    </div>
-
-    <dialog class="quote-dialog" id="quote-dialog"><button class="dialog-close" aria-label="Close form">×</button><div class="dialog-heading"><p class="eyebrow"><span></span> Start a project</p><h2>What are you<br /><i>building?</i></h2><p>Share the details and your email app will open with a prepared request addressed to Curious Layer.</p></div><form class="quote-form"><label>Name<input required name="name" autocomplete="name" placeholder="Your name" /></label><label>Email<input required name="email" type="email" autocomplete="email" placeholder="Your email" /></label><label>Project type<select name="project-type"><option>3D printing</option><option>CAD & product design</option><option>Reverse engineering</option><option>Prototype development</option></select></label><label>Quantity<input required name="quantity" type="number" min="1" value="1" /></label><label>Material preference<input name="material" placeholder="For example, PLA or PETG" /></label><label>Colour preference<input name="colour" placeholder="Your preferred colour" /></label><label>Desired dimensions<input name="dimensions" placeholder="Length × width × height (mm)" /></label><label>Desired deadline<input name="deadline" type="date" /></label><label class="full-field">What are you trying to build?<textarea required name="project-details" placeholder="Tell us about the idea, part or problem"></textarea></label><label class="file-label">Reference files<input name="files" type="file" accept=".stl,.3mf,.step,.stp,.obj,.zip,.pdf,.jpg,.jpeg,.png" multiple /><span>STL, STEP, 3MF, OBJ, PDF, image or ZIP</span></label><button class="button button-primary" type="submit">Send request <span>↗</span></button><p class="form-note" aria-live="polite">Your email app will open. Attach selected files to the email before sending.</p></form></dialog>
-    <script src="brand.config.js?v=20261025-2"></script><script src="app.js?v=20261025-2"></script>
+      <section id="services" class="how">
+        <div class="wrap">
+          <div class="section-head"><h2>How it works</h2><a class="plain" href="#quote">Get a quote <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+          <ol class="steps">
+            <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg><h3>Upload a part</h3><p>Drop in an STL or STEP file and check the dimensions in the 3D preview. Your model stays on your device while you estimate.</p></li>
+            <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h5m4 0h9M3 18h9m4 0h5M8 3v6m8 6v6M3 12h9m4 0h5m-9-3v6"/></svg><h3>Choose your settings</h3><p>Compare seven filaments, select a colour and adjust layer height, infill and quantity to see the price change.</p></li>
+            <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg><h3>Request a print</h3><p>Send your file for review. We’ll check the design, confirm the price and arrange local delivery or collection with you.</p></li>
+          </ol>
+          <div class="machine" id="printing-capability">
+            <strong>ELEGOO Centauri Carbon</strong><span>256 × 256 × 256 mm build volume</span><span>0.4 mm nozzle</span><span>Enclosed CoreXY FDM</span>
+          </div>
+        </div>
+      </section>
+      <section class="wrap design" id="design">
+        <div><p class="eyebrow"><span></span> CAD &amp; prototyping</p>
+        <h2>Starting with a sketch?</h2><p>Tell us what the part needs to do. We can help with CAD, reverse engineering and prototype revisions.</p></div>
+        <button class="button dark" id="brief">Discuss a project <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+      </section>
+      <section class="lab" id="lab">
+        <div class="wrap" id="shop">
+          <div><p class="eyebrow"><span></span> Maker Lab</p><h2>Inside the workshop</h2>
+          <p>See what we design, print and test in Chennai.</p></div>
+          <div class="lab-links">
+            <a data-youtube href="https://www.youtube.com/@CuriousLayer06" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M12 4.3C2 4.3 1 4.7 1 12s1 7.7 11 7.7S23 19.3 23 12 22 4.3 12 4.3ZM10 8.6v6.8l6-3.4Z"/></svg> Watch builds on YouTube <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <a data-instagram href="https://www.instagram.com/curiouslayer_official/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.8" r="1.2" stroke="none" fill="currentColor"/></svg> Follow us on Instagram <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <a data-makerworld href="https://makerworld.com/en/@curiouslayer" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg> Find models on MakerWorld <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <a href="products.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Browse our tool picks <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <dialog id="comparison" aria-labelledby="material-title">
+      <button type="button" class="dismiss" aria-label="Close"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+      <h2 id="material-title">Compare FDM materials</h2>
+      <p>Choose a material for your quote. We’ll confirm availability before printing.</p>
+      <div id="comparison-list"></div>
+    </dialog>
+    <dialog id="request" aria-labelledby="request-title">
+      <button type="button" class="dismiss" aria-label="Close"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+      <h2 id="request-title">Review your request</h2>
+      <form id="request-form" enctype="multipart/form-data">
+        <pre id="recap"></pre>
+        <div id="project" hidden>
+          <label>Project type<select name="service"><option>CAD &amp; product design</option><option>Reverse engineering</option><option>Prototype development</option><option>Custom 3D printing</option></select></label>
+          <div class="fields">
+            <label>Quantity<input name="quantity" type="number" min="1" value="1" required></label>
+            <label>Dimensions (mm)<input name="dimensions" placeholder="Length × width × height"></label>
+          </div>
+          <div class="fields">
+            <label>Material preference<input name="material"></label>
+            <label>Colour preference<input name="colour"></label>
+          </div>
+          <label>Reference file (optional)<input id="reference" type="file" accept=".stl,.3mf,.step,.stp,.obj,.zip,.pdf,.jpg,.jpeg,.png"></label>
+        </div>
+        <div class="fields">
+          <label>Name<input name="name" autocomplete="name" maxlength="100" required></label>
+          <label>Email<input name="email" autocomplete="email" type="email" maxlength="160" required></label>
+        </div>
+        <div class="fields">
+          <label>Intended use<select name="purpose"><option>General prototype</option><option>Fit check</option><option>Working part</option><option>Display model</option><option>Other</option></select></label>
+          <label>Target date (optional)<input type="date" name="deadline"></label>
+        </div>
+        <label>Project notes<textarea name="notes" placeholder="Describe the part, any fit requirements or your preferred finish." rows="3" maxlength="1200"></textarea></label>
+        <p class="note" id="sending-info"></p>
+        <p class="note"><a href="legal.html#privacy" target="_blank" rel="noopener">Privacy policy ↗</a></p>
+        <button type="submit" class="button primary" id="send">Send request</button>
+        <div id="result" role="status"></div>
+      </form>
+    </dialog>
+    <footer class="site-footer">
+      <div class="wrap footer-main">
+        <div><a class="brand" href="index.html" aria-label="Curious Layer home"><img src="favicon.svg" width="39" height="43" alt="">Curious Layer</a><p>Chennai, Tamil Nadu, India</p><a data-email href="mailto:Curiouslayer.official@gmail.com">Curiouslayer.official@gmail.com</a></div>
+        <div><b>Workshop</b><a href="#quote">FDM print quote</a><a href="#materials">Materials</a><a href="#design">CAD &amp; prototyping</a><a href="products.html">Product suggestions</a></div>
+        <div><b>Follow the build</b><a data-youtube href="https://www.youtube.com/@CuriousLayer06">YouTube ↗</a><a data-instagram href="https://www.instagram.com/curiouslayer_official/">Instagram ↗</a><a data-makerworld href="https://makerworld.com/en/@curiouslayer">MakerWorld ↗</a><a href="https://www.amazon.in/shop/curiouslayer_official">Amazon storefront ↗</a></div>
+        <div><b>Curious Layer</b><a href="about.html">About</a><a href="legal.html#privacy">Privacy</a><a href="legal.html">Policies &amp; terms</a></div>
+      </div>
+      <div class="wrap footer-bottom">© 2026 Curious Layer</div>
+    </footer>
+    <script src="brand.config.js"></script>
+    <script src="app.js?v=fdm1"></script>
+    <script src="pricing.js"></script>
+    <script src="geometry.js"></script>
+    <script src="viewer.js"></script>
+    <script src="estimator.js?v=fdm1"></script>
   </body>
 </html>
