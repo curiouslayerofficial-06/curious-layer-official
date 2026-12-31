@@ -4,7 +4,17 @@
   const money = value => "₹" + value.toLocaleString("en-IN", { maximumFractionDigits: 2 });
   const range = result => money(result.low) + " – " + money(result.high);
   const size = model => model.dims.map(n => +n.toFixed(2)).join(" × ") + " mm";
+  const slicerFields = [$("slice-g"), $("slice-min")];
+  function clearSlicer() {
+    slicerFields.forEach(input => { input.value = ""; });
+  }
+  function slicerValues() {
+    if (slicerFields.every(input => !input.value && input.validity.valid)) return null;
+    const [grams, minutes] = slicerFields.map(input => input.validity.valid ? input.valueAsNumber : NaN);
+    return { grams, minutes };
+  }
   const options = () => ({
+    slicer: slicerValues(),
     material, layer: +$("layer").value, infill: +$("infill").value, quantity: +$("quantity").value
   });
   let material = "PLA", colour = "Orange", file = null, model = null;
@@ -16,6 +26,7 @@
     const quoting = location.hash === "#quote";
     $("home").hidden = quoting;
     $("quote").hidden = !quoting;
+    $("learn").hidden = quoting;
     updateBar();
     if (quoting || location.hash === "#home") window.scrollTo(0, 0);
     else if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
@@ -54,6 +65,7 @@
 
   Object.entries(materials).forEach(([name, mat], i) => {
     function choose() {
+      if (material !== name) clearSlicer();
       material = name;
       $("comparison").close();
       showQuote();
@@ -64,14 +76,14 @@
     card.innerHTML = spool + "<b>" + name + "</b><small>" + mat.tag + "</small>";
     const row = makeButton("comparison-list", choose);
     row.innerHTML = spool + "<b>" + name + "</b><strong></strong><small>" + mat.use + "</small>";
-    const button = makeButton("filaments", () => { material = name; refresh(); });
+    const button = makeButton("filaments", () => { if (material !== name) clearSlicer(); material = name; refresh(); });
     button.textContent = button.value = name;
   });
 
   function compare() {
     const rows = $("comparison-list").children;
     Object.keys(materials).forEach((key, i) => {
-      const cost = estimate(measurements(), { ...options(), material:key });
+      const cost = estimate(measurements(), { ...options(), slicer:null, material:key });
       rows[i].querySelector("strong").textContent = cost ? range(cost) : "Select →";
     });
     $("comparison").showModal();
@@ -127,10 +139,14 @@
     else if (manual && dimFields.some(field => !field.validity.valid)) {
       current = null;
       note = "Enter three dimensions between 0.01 and 256 mm.";
+    } else if (settings.slicer && !current && slicerFields.some(field => !field.value || !field.validity.valid)) {
+      note = "Add both positive slicer values or clear both to use geometry.";
     } else if (!current) note = "Enter a whole quantity from 1 to 100.";
     else note += " for " + settings.quantity + (settings.quantity === 1 ? " part" : " parts");
+    if (current) note += settings.slicer ? " · Your slicer data" : " · Geometry only";
     $("estimate-note").textContent = note;
     $("review").disabled = !current;
+    $("hours").textContent = current ? Math.ceil(current.hours * 60) + " min" : "—";
     $("weight").textContent = current ? current.grams.toFixed(2) + " g" : "—";
     $("total").textContent = current ? range(current) : "—";
     $("mobile-price").textContent = $("total").textContent;
@@ -139,7 +155,10 @@
     $("processing").textContent = current ? money(current.processing) : "—";
     $("setup").textContent = current ? money(current.setup) : "—";
   }
-  $("quote").addEventListener("input", refresh);
+  $("quote").addEventListener("input", event => {
+    if (dimFields.includes(event.target) || ["layer", "infill", "units"].includes(event.target.id)) clearSlicer();
+    refresh();
+  });
   $("less").onclick = () => { $("quantity").stepDown(); refresh(); };
   $("more").onclick = () => { $("quantity").stepUp(); refresh(); };
 
@@ -150,6 +169,7 @@
   }
   function resetFile(message = "") {
     stopReading();
+    clearSlicer();
     model = file = null;
     viewer?.dispose();
     viewer = null;
@@ -200,8 +220,19 @@
   document.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => $("file").click());
   $("file").onchange = () => { load($("file").files[0]); $("file").value = ""; };
   document.querySelectorAll("[data-sample]").forEach(b => b.onclick = () => load(sampleGear()));
+  $("save-gear").onclick = () => {
+    const gear = sampleGear();
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(gear);
+    link.download = gear.name;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  };
   $("remove").onclick = () => resetFile();
   $("switch-mode").onclick = () => {
+    clearSlicer();
     manual = !manual;
     if (worker) resetFile();
     $("file-status").hidden = true;
@@ -238,7 +269,14 @@
     $("send").textContent = large ? "Prepare email" : "Send request";
   }
   function review(project) {
-    if (isProject !== project) form.reset();
+    if (isProject !== project || form.hidden) {
+      form.reset();
+      // Only preselect known video codes. The visitor can change or clear this.
+      const source = new URLSearchParams(location.search).get("from");
+      if ([...form.elements.source.options].some(option => option.value === source)) {
+        form.elements.source.value = source;
+      }
+    }
     isProject = project;
     $("project").querySelectorAll("input, select").forEach(field => field.disabled = !project);
     $("request-title").textContent = project ? "Discuss a project" : "Review your request";
@@ -250,6 +288,7 @@
         size(measurements()) + (!manual && !$("units-row").hidden ? " (STL units: " + $("units").selectedOptions[0].text + ")" : ""),
         "FDM · " + material + " · " + colour + " · " + options().quantity + " pc",
         options().layer.toFixed(2) + " mm layers · " + options().infill + "% infill",
+        (options().slicer ? "Customer slicer input" : "Geometry estimate") + " · " + $("hours").textContent,
         "Estimated total: " + range(current) + " · " + $("weight").textContent
       ].join("\n");
       $("recap").textContent = summary;

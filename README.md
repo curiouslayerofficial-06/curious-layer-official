@@ -19,8 +19,15 @@ The upload, material selection, automatic checks and manual review flow take ins
 - Upload one closed solid per request. The file limit is 25 MB, with up to 500,000 triangles and a 45-second processing timeout. The reader accepts binary and ASCII STL plus STEP/STP. Check the selected STL units. STEP is converted to millimetres.
 - The reader checks paired edges and estimates enclosed volume and surface area from triangles. It checks the current orientation against a 256 mm cube. Rotating the viewer changes the view only. Manual estimates use a rectangular solid.
 - Shell volume is approximated by surface area times 0.8 mm, capped at solid volume. Infill applies to the remaining volume. Multiply the resulting cm³ by density in g/cm³ and quantity to get total grams.
-- Filament costs grams × INR per kg / 1000. Processing uses the prototype’s ₹0.015 per printed cm³ × quantity × 0.20 / selected layer height. Apply ±20% to those two costs, round outward to whole rupees and add ₹150 once per job.
-- This is a planning estimate. Slicing, orientation, supports, machine time, waste, post-processing, delivery and actual stock need human review. Validate prices independently before accepting a job.
+- Default hours use the material throughput in cm³/h at 0.20 mm, scaled by 0.20 / layer height with a minimum of one minute per part. The optional slicer inputs replace the time and mass of one part. Both are multiplied by quantity. Re-slice a real batch before quoting.
+- The planning range starts at material + machine wear + electricity + handling + a reprint provision on filament and machine cost. The top end includes 20% additional variable cost. Both endpoints add ₹150 setup once. Rates are illustrative. Measure power, log time, weigh waste and tune the settings in pricing.js before using the estimates for paid work. CAD, complex cleanup and delivery need separate review.
+- Keep the site on a host that permits commercial use before opening requests for paid work. GitHub Pages has [usage limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits). A repository branch alone does not change the production host.
+
+## Tutorials and attribution
+
+Link to `index.html#learn` for the lessons, `index.html#gear` for the project or `about.html#collaborate` for partnerships. The 18-tooth practice STL is generated locally by the existing sampleGear() function. It is a teaching example, separate from the measured project in the video.
+
+An optional `?from=connectors#design` or `?from=gear#quote` after index.html preselects a source in the review dialog. Only its predefined options are accepted. No analytics service or persistent storage is used. The visitor can change or clear the selection before sending.
 
 ## Maintenance
 
