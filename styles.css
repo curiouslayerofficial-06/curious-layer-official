@@ -21,7 +21,7 @@
 * { box-sizing: border-box }
 [hidden] { display:none!important }
 body, h1,h2,h3,p,dl,dd { margin:0 }
-body { min-width: 320px }
+body { min-width: 0 }
 html { scroll-padding-top: 78px }
 button, input, textarea, select { color:inherit; font:inherit }
 button, a { -webkit-tap-highlight-color:transparent; cursor:pointer }
@@ -435,4 +435,15 @@ dialog a { color:var(--rust); text-decoration:underline }
   #comparison-list small, #comparison-list strong { grid-column:2 }
   #comparison-list small { grid-row:3 }
   .slicer-data label + label { margin-top:8px }
+}
+
+/* Keep the header and material controls inside narrow phone viewports. */
+@media (max-width:365px) {
+  :root { --gutter:14px }
+  .header-inner { gap:5px }
+  .header-actions > .button { padding-inline:9px }
+  .hero-copy .eyebrow { gap:6px; letter-spacing:.065em }
+  .hero-copy .eyebrow span { display:none }
+  .palette { gap:8px }
+  .hero-inner, .steps, .workspace, .lessons, .about-hero, .product-hero, .legal-content { grid-template-columns:minmax(0,1fr) }
 }
