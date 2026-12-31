@@ -52,3 +52,28 @@ test("reject invalid quantities and parts outside the printer envelope", () => {
   for (const x of [0,-5,256.1,NaN]) assert.equal(api.estimate(api.boxMetrics([x,50,40]),config),null);
   assert.ok(api.estimate(api.boxMetrics([256,1,1]),config));
 });
+
+test("batch hours, setup, energy, handling and reprint allowance", async () => {
+  const gear = api.analyse(api.parseSTL(await api.sampleGear().arrayBuffer()));
+  const single = api.estimate(gear,config);
+  const ten = api.estimate(gear,{...config,quantity:10});
+  assert.equal(ten.grams.toFixed(2),"195.26");
+  assert.equal(ten.setup,150);
+  assert.equal(ten.hours,single.hours*10);
+  assert.ok(Math.abs(ten.processing - single.processing*10) < 1e-8);
+  assert.ok(ten.low >= ten.filament + ten.processing + ten.setup);
+  assert.equal(ten.high,150+Math.ceil(1.2*(ten.filament+ten.processing)));
+});
+
+test("slicer data overrides volume per part, and invalid partial readings are rejected", () => {
+  const result = api.estimate(model,{...config,quantity:2,slicer:{grams:25,minutes:90}});
+  assert.equal(result.grams,50);
+  assert.equal(result.filament,60);
+  assert.equal(result.hours,3);
+  const machine = 3 * (20 + 0.12*15);
+  assert.ok(Math.abs(result.processing - (machine + 35 + 0.1*(machine+60))) < 1e-8);
+  for (const slicer of [{grams:5}, {grams:0,minutes:15}, {grams:-1,minutes:1}, {grams:1,minutes:Infinity}]) {
+    assert.equal(api.estimate(model,{...config,slicer}),null);
+  }
+  assert.equal(api.estimate(model,{...config,material:"constructor"}),null);
+});

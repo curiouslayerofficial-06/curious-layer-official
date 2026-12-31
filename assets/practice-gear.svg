@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-47 -47 94 94" fill="none">
+  <title>Top view of the 18-tooth practice model</title>
+  <defs>
+    <!-- Six vertices per tooth match the radii in geometry.js. -->
+    <path id="tooth" d="M32 0 31.946 1.861 35.757 4.179 35.453 6.251 35.03 8.302 30.656 9.177 30.07 10.945"/>
+    <g id="sector">
+      <use xlink:href="#tooth"/>
+      <use xlink:href="#tooth" transform="rotate(20)"/>
+      <use xlink:href="#tooth" transform="rotate(40)"/>
+    </g>
+  </defs>
+  <g stroke="#f87c43" stroke-width=".52" stroke-linejoin="round" stroke-linecap="round">
+    <use xlink:href="#sector"/>
+    <use xlink:href="#sector" transform="rotate(60)"/>
+    <use xlink:href="#sector" transform="rotate(120)"/>
+    <use xlink:href="#sector" transform="rotate(180)"/>
+    <use xlink:href="#sector" transform="rotate(240)"/>
+    <use xlink:href="#sector" transform="rotate(300)"/>
+    <circle r="15"/>
+    <circle r="7"/>
+  </g>
+  <g stroke="#e4e7e9" stroke-width=".22" opacity=".64">
+    <circle r="41" stroke-dasharray=".2 1.23"/>
+    <circle r="26" stroke-dasharray="3 1 .5 1"/>
+    <path d="M-45 0H45M0 -45V45" stroke-dasharray="5 1 .5 1"/>
+    <path d="M-32 -32 32 32M-32 32 32 -32" opacity=".35"/>
+  </g>
+</svg>
